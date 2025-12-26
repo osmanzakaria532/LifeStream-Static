@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LifeStream - Blood Donation Platform</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Segoe UI, sans-serif;
+      }
+
+      body {
+        background: #fff;
+      }
+
+      /* ================= NAVBAR ================= */
+      .navbar {
+        background: #b91c1c;
+        padding: 15px 20px;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+
+      .nav-container {
+        max-width: 1200px;
+        margin: auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        color: white;
+        font-size: 22px;
+        font-weight: bold;
+        gap: 10px;
+      }
+
+      .logo-icon {
+        width: 40px;
+        height: 40px;
+        background: white;
+        color: #b91c1c;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+      }
+
+      .menu-toggle {
+        display: none;
+        font-size: 28px;
+        color: white;
+        cursor: pointer;
+      }
+
+      /* Links */
+      .nav-links {
+        display: flex;
+        gap: 25px;
+        list-style: none;
+        align-items: center;
+      }
+
+      .nav-links a {
+        color: white;
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      .btn-login {
+        background: white;
+        color: #b91c1c;
+        padding: 8px 20px;
+        border: none;
+        border-radius: 20px;
+        cursor: pointer;
+      }
+
+      /* Mobile Navbar */
+      @media (max-width: 768px) {
+        .menu-toggle {
+          display: block;
+        }
+
+        .nav-links {
+          width: 100%;
+          flex-direction: column;
+          background: #991b1b;
+          margin-top: 15px;
+          padding: 20px 0;
+          display: none;
+          border-radius: 10px;
+        }
+
+        .nav-links.show {
+          display: flex;
+        }
+      }
+
+      /* ================= BANNER ================= */
+      .banner {
+        background: linear-gradient(to right, #dc2626, #b91c1c);
+        color: white;
+        padding: 120px 20px;
+        text-align: center;
+      }
+
+      .banner h1 {
+        font-size: 50px;
+        margin-bottom: 20px;
+      }
+
+      .banner p {
+        max-width: 600px;
+        margin: auto;
+        font-size: 18px;
+      }
+
+      .banner-buttons {
+        margin-top: 30px;
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+      }
+
+      .btn {
+        padding: 14px 30px;
+        border-radius: 30px;
+        border: none;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+
+      .btn-primary {
+        background: white;
+        color: #b91c1c;
+      }
+
+      .btn-secondary {
+        background: transparent;
+        border: 2px solid white;
+        color: white;
+      }
+
+      /* Mobile Banner */
+      @media (max-width: 768px) {
+        .banner {
+          padding: 70px 20px;
+        }
+
+        .banner h1 {
+          font-size: 28px;
+        }
+
+        .banner-buttons {
+          flex-direction: column;
+        }
+
+        .btn {
+          width: 100%;
+        }
+      }
+
+      /* ================= STATS ================= */
+      .stats {
+        background: #dc2626;
+        color: white;
+        padding: 60px 20px;
+      }
+
+      .stats-grid {
+        max-width: 1200px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 30px;
+        text-align: center;
+      }
+
+      .stat-number {
+        font-size: 40px;
+        font-weight: bold;
+      }
+
+      /* Featured Section */
+      .featured {
+        padding: 5rem 2rem;
+        background: #f9fafb;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .section-title {
+        text-align: center;
+        font-size: 2.5rem;
+        color: #dc2626;
+        margin-bottom: 1rem;
+      }
+
+      .section-subtitle {
+        text-align: center;
+        color: #6b7280;
+        margin-bottom: 4rem;
+        font-size: 1.1rem;
+      }
+
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+      }
+
+      .feature-card {
+        background: white;
+        padding: 2rem;
+        border-radius: 12px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s, box-shadow 0.3s;
+        text-align: center;
+      }
+
+      .feature-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+      }
+
+      .feature-icon {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.5rem;
+        font-size: 2rem;
+        color: #dc2626;
+      }
+
+      .feature-card h3 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+        color: #1f2937;
+      }
+
+      .feature-card p {
+        color: #6b7280;
+        line-height: 1.8;
+      }
+
+      /* Stats Section */
+      .stats {
+        background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+        padding: 4rem 2rem;
+        color: white;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 3rem;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .stat-item {
+        text-align: center;
+      }
+
+      .stat-number {
+        font-size: 3rem;
+        font-weight: bold;
+        margin-bottom: 0.5rem;
+      }
+
+      .stat-label {
+        font-size: 1.1rem;
+        opacity: 0.9;
+      }
+
+      /* Contact Section */
+      .contact {
+        padding: 5rem 2rem;
+        background: white;
+      }
+
+      .contact-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+        gap: 4rem;
+      }
+
+      .contact-info {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+      }
+
+      .contact-item {
+        display: flex;
+        gap: 1.5rem;
+        align-items: start;
+      }
+
+      .contact-icon {
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #dc2626;
+        font-size: 1.5rem;
+        flex-shrink: 0;
+      }
+
+      .contact-details h3 {
+        font-size: 1.3rem;
+        margin-bottom: 0.5rem;
+        color: #1f2937;
+      }
+
+      .contact-details p {
+        color: #6b7280;
+      }
+
+      .contact-form {
+        background: #f9fafb;
+        padding: 2.5rem;
+        border-radius: 12px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+
+      .form-group {
+        margin-bottom: 1.5rem;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+        color: #374151;
+      }
+
+      .form-group input,
+      .form-group textarea {
+        width: 100%;
+        padding: 0.75rem;
+        border: 2px solid #e5e7eb;
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: border-color 0.3s;
+      }
+
+      .form-group input:focus,
+      .form-group textarea:focus {
+        outline: none;
+        border-color: #dc2626;
+      }
+
+      .form-group textarea {
+        resize: vertical;
+        min-height: 120px;
+      }
+
+      .btn-submit {
+        background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+        color: white;
+        padding: 1rem 2rem;
+        border: none;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        width: 100%;
+        transition: transform 0.3s;
+      }
+
+      .btn-submit:hover {
+        transform: translateY(-2px);
+      }
+
+      /* Footer */
+      .footer {
+        background: #1f2937;
+        color: white;
+        padding: 4rem 2rem 2rem;
+      }
+
+      .footer-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 3rem;
+        margin-bottom: 3rem;
+      }
+
+      .footer-section h3 {
+        font-size: 1.3rem;
+        margin-bottom: 1.5rem;
+        color: #dc2626;
+      }
+
+      .footer-section p {
+        color: #d1d5db;
+        margin-bottom: 1rem;
+        line-height: 1.8;
+      }
+
+      .footer-links {
+        list-style: none;
+      }
+
+      .footer-links li {
+        margin-bottom: 0.75rem;
+      }
+
+      .footer-links a {
+        color: #d1d5db;
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+
+      .footer-links a:hover {
+        color: #dc2626;
+      }
+
+      .social-links {
+        display: flex;
+        gap: 1rem;
+        margin-top: 1rem;
+      }
+
+      .social-icon {
+        width: 40px;
+        height: 40px;
+        background: #374151;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        text-decoration: none;
+        transition: background 0.3s;
+      }
+
+      .social-icon:hover {
+        background: #dc2626;
+      }
+
+      .footer-bottom {
+        text-align: center;
+        padding-top: 2rem;
+        border-top: 1px solid #374151;
+        color: #9ca3af;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .nav-links {
+          gap: 1rem;
+        }
+
+        .banner h1 {
+          font-size: 2.5rem;
+        }
+
+        .banner p {
+          font-size: 1.1rem;
+        }
+
+        .contact-container {
+          grid-template-columns: 1fr;
+        }
+
+        .stat-number {
+          font-size: 2.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="logo">
+          <div class="logo-icon">🩸</div>
+          LifeStream
+        </div>
+
+        <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+        <ul class="nav-links" id="menu">
+          <li><a href="#">Home</a></li>
+          <li><a href="#">Donation Requests</a></li>
+          <li><a href="#">Funding</a></li>
+          <li><button class="btn-login">Login</button></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- BANNER -->
+    <section class="banner">
+      <h1>Every Drop Counts</h1>
+      <p>Join our life saving blood donation platform and help those in need.</p>
+
+      <div class="banner-buttons">
+        <button class="btn btn-primary">Join as Donor</button>
+        <button class="btn btn-secondary">Search Donors</button>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats">
+      <div class="stats-grid">
+        <div>
+          <div class="stat-number">15000+</div>
+          Donors
+        </div>
+        <div>
+          <div class="stat-number">8500+</div>
+          Lives Saved
+        </div>
+        <div>
+          <div class="stat-number">1200+</div>
+          Requests
+        </div>
+        <div>
+          <div class="stat-number">50+</div>
+          Hospitals
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Section -->
+    <section class="featured">
+      <div class="container">
+        <h2 class="section-title">Why Choose LifeStream?</h2>
+        <p class="section-subtitle">
+          Connecting donors with those in need through a seamless and secure platform
+        </p>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">🔍</div>
+            <h3>Quick Search</h3>
+            <p>
+              Find compatible blood donors in your area within seconds. Search by blood type,
+              location, and availability to get instant results.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">🚨</div>
+            <h3>Emergency Alerts</h3>
+            <p>
+              Receive instant notifications for urgent blood donation requests near you. Be there
+              when someone needs you the most.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">🛡️</div>
+            <h3>Verified Donors</h3>
+            <p>
+              All donors are verified with proper documentation and health screening to ensure safe
+              and reliable blood donations.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">📱</div>
+            <h3>Easy Communication</h3>
+            <p>
+              Direct messaging system to connect with donors or recipients. Coordinate appointments
+              and share important details securely.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Donation History</h3>
+            <p>
+              Track your donation journey, view your impact, and maintain a complete record of all
+              your life-saving contributions.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">💰</div>
+            <h3>Funding Support</h3>
+            <p>
+              Create or contribute to fundraising campaigns for patients who need financial
+              assistance along with blood donations.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact">
+      <div class="container">
+        <h2 class="section-title">Get In Touch</h2>
+        <p class="section-subtitle">Have questions? We're here to help you 24/7</p>
+
+        <div class="contact-container">
+          <div class="contact-info">
+            <div class="contact-item">
+              <div class="contact-icon">📞</div>
+              <div class="contact-details">
+                <h3>Emergency Hotline</h3>
+                <p>+880 1XXX-XXXXXX</p>
+                <p>Available 24/7 for urgent requests</p>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon">📧</div>
+              <div class="contact-details">
+                <h3>Email Support</h3>
+                <p>support@lifestream.org</p>
+                <p>We'll respond within 24 hours</p>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon">📍</div>
+              <div class="contact-details">
+                <h3>Office Location</h3>
+                <p>Agrabad, Chattogram</p>
+                <p>Bangladesh</p>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form">
+            <div class="form-group">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" name="name" required />
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" required />
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone" required />
+            </div>
+
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" required></textarea>
+            </div>
+
+            <button type="submit" class="btn-submit">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-section">
+          <h3>About LifeStream</h3>
+          <p>
+            LifeStream is dedicated to connecting blood donors with those in urgent need. We believe
+            that every donation has the power to save lives.
+          </p>
+          <div class="social-links">
+            <a href="#" class="social-icon">f</a>
+            <a href="#" class="social-icon">t</a>
+            <a href="#" class="social-icon">in</a>
+            <a href="#" class="social-icon">ig</a>
+          </div>
+        </div>
+
+        <div class="footer-section">
+          <h3>Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/search">Search Donors</a></li>
+            <li><a href="/donation-requests">Donation Requests</a></li>
+            <li><a href="/register">Become a Donor</a></li>
+            <li><a href="/funding">Funding Campaigns</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h3>Resources</h3>
+          <ul class="footer-links">
+            <li><a href="/about">About Blood Donation</a></li>
+            <li><a href="/eligibility">Donor Eligibility</a></li>
+            <li><a href="/faq">FAQ</a></li>
+            <li><a href="/blog">Health Blog</a></li>
+            <li><a href="/partner-hospitals">Partner Hospitals</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h3>Legal</h3>
+          <ul class="footer-links">
+            <li><a href="/privacy">Privacy Policy</a></li>
+            <li><a href="/terms">Terms of Service</a></li>
+            <li><a href="/disclaimer">Medical Disclaimer</a></li>
+            <li><a href="/contact">Contact Us</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2025 LifeStream. All rights reserved. Saving lives, one donation at a time.</p>
+      </div>
+    </footer>
+
+    <script>
+      function toggleMenu() {
+        document.getElementById('menu').classList.toggle('show');
+      }
+
+      function logout() {
+        alert('Logged out successfully!');
+        toggleNavbar(false);
+      }
+
+      // Form submission
+      document.querySelector('.contact-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        alert('Thank you for contacting us! We will get back to you soon.');
+        this.reset();
+      });
+    </script>
+  </body>
+</html>
